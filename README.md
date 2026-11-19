@@ -157,8 +157,9 @@ sudo systemctl enable sddm
 `install.sh` handles step 2: it checks for missing packages via `pacman` and
 symlinks `dotfiles/.config/{hypr,waybar,swaync,fastfetch,rofi,eww,gtk-3.0,gtk-4.0}`
 into `~/.config/`, backing up any existing directory first (as
-`<name>.backup-<timestamp>`). Run `./install.sh --check` to check packages
-without touching `~/.config`.
+`<name>.backup-<timestamp>`). It also configures Thunar to open folders in new
+tabs when they are middle-clicked. Run `./install.sh --check` to check packages
+without changing configuration.
 
 `papirus-folders` (step 3b) is a one-time imperative command, not a config
 file, so it isn't run by `install.sh` — it recolors Papirus's folder icons on

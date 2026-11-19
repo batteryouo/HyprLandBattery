@@ -104,6 +104,20 @@ link_config() {
   log "Linked '$dest' -> '$src'."
 }
 
+configure_thunar() {
+  if ! command -v xfconf-query >/dev/null 2>&1; then
+    warn "xfconf-query not found; skipping Thunar preferences."
+    return
+  fi
+
+  if ! xfconf-query -c thunar -p /misc-middle-click-in-tab \
+      -n -t bool -s true; then
+    warn "Could not configure Thunar; run install.sh again from a graphical session."
+    return
+  fi
+  log "Configured Thunar to open middle-clicked folders in new tabs."
+}
+
 main() {
   mkdir -p "$TARGET_DIR"
 
@@ -118,6 +132,7 @@ main() {
   for name in "${CONFIGS[@]}"; do
     link_config "$name"
   done
+  configure_thunar
 
   log "Done."
 }
