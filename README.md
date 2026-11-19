@@ -65,9 +65,9 @@ dotfiles/sddm/                # SDDM login screen theme (installed manually)
   when clicking outside its bounds. The mouse binding is active only while the
   menu is open.
 - **Startup apps**: `kitty`, `nm-applet`, `waybar`, `hyprpaper`, `swaync`, the
-  polkit-kde authentication agent, `hyprpm reload`, and `cliphist` watchers for
-  both text and image clipboard history. The `hyprswitch` daemon is also
-  started, with any stale instance killed first and its output logged to
+  polkit-kde authentication agent, and `cliphist` watchers for both text and
+  image clipboard history. The `hyprswitch` daemon is also started, with any
+  stale instance killed first and its output logged to
   `$XDG_RUNTIME_DIR/hyprswitch-init.log`.
 
 ### Keybindings
