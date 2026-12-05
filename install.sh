@@ -3,7 +3,7 @@
 # install.sh — Symlink this repo's dotfiles into ~/.config.
 #
 # Usage:
-#   ./install.sh            Symlink the config directories
+#   ./install.sh            Symlink the config directories and enable system services
 #   ./install.sh --check    Only check for missing packages, don't install
 #
 # Safe to re-run: existing (non-symlink) configs are backed up with a
@@ -52,7 +52,27 @@ REQUIRED_PACKAGES=(
   mpv
   evince
   papirus-icon-theme
+  libreoffice-still
+  libreoffice-still-zh-tw
+  hunspell-en_us
+  ttf-carlito
+  ttf-caladea
+  cups
+  system-config-printer
+  avahi
+  nss-mdns
+  power-profiles-daemon
+  xournalpp
 )
+
+# Packages expected from the AUR.
+AUR_PACKAGES=(
+  onlyoffice-bin
+  ttf-tw
+)
+
+SYSTEM_SERVICES=(avahi-daemon cups power-profiles-daemon)
+RESOLVED_MDNS_DROPIN=/etc/systemd/resolved.conf.d/no-mdns.conf
 
 log()  { printf '==> %s\n' "$1"; }
 warn() { printf 'warning: %s\n' "$1" >&2; }
@@ -63,19 +83,28 @@ check_packages() {
     return
   fi
 
-  local missing=()
+  local missing=() missing_aur=()
   for pkg in "${REQUIRED_PACKAGES[@]}"; do
     if ! pacman -Qi "$pkg" >/dev/null 2>&1; then
       missing+=("$pkg")
     fi
   done
+  for pkg in "${AUR_PACKAGES[@]}"; do
+    if ! pacman -Qi "$pkg" >/dev/null 2>&1; then
+      missing_aur+=("$pkg")
+    fi
+  done
 
-  if [ "${#missing[@]}" -eq 0 ]; then
+  if [ "${#missing[@]}" -eq 0 ] && [ "${#missing_aur[@]}" -eq 0 ]; then
     log "All required packages are installed."
-  else
+  fi
+  if [ "${#missing[@]}" -gt 0 ]; then
     warn "Missing packages: ${missing[*]}"
-    warn "Install them with: sudo pacman -S ${missing[*]}"
-    warn "(or use an AUR helper such as yay/paru if a package is AUR-only)"
+    warn "Install them with: sudo pacman -S --needed ${missing[*]}"
+  fi
+  if [ "${#missing_aur[@]}" -gt 0 ]; then
+    warn "Missing AUR packages: ${missing_aur[*]}"
+    warn "Install them with an AUR helper, e.g.: yay -S --needed ${missing_aur[*]}"
   fi
 }
 
@@ -118,6 +147,41 @@ configure_thunar() {
   log "Configured Thunar to open middle-clicked folders in new tabs."
 }
 
+# Lets CUPS resolve network printers advertised over mDNS (e.g. "printer.local").
+configure_printer_discovery() {
+  if ! grep -q 'mdns_minimal' /etc/nsswitch.conf; then
+    if sudo sed -i -E '/^hosts:/ s/ (resolve|dns)/ mdns_minimal [NOTFOUND=return] \1/' /etc/nsswitch.conf \
+        && grep -q 'mdns_minimal' /etc/nsswitch.conf; then
+      log "Enabled mDNS host lookups in /etc/nsswitch.conf."
+    else
+      warn "Could not add mdns_minimal to the hosts line in /etc/nsswitch.conf."
+    fi
+  fi
+
+  # Avahi and systemd-resolved must not both answer mDNS on the same interface.
+  if systemctl is-active --quiet systemd-resolved && [ ! -f "$RESOLVED_MDNS_DROPIN" ]; then
+    sudo mkdir -p "$(dirname "$RESOLVED_MDNS_DROPIN")"
+    printf '[Resolve]\nMulticastDNS=no\n' | sudo tee "$RESOLVED_MDNS_DROPIN" >/dev/null
+    sudo systemctl restart systemd-resolved
+    log "Disabled mDNS in systemd-resolved so Avahi can handle it."
+  fi
+}
+
+enable_system_services() {
+  local service
+  for service in "${SYSTEM_SERVICES[@]}"; do
+    if ! systemctl cat "$service.service" >/dev/null 2>&1; then
+      warn "'$service.service' is not installed; skipping."
+      continue
+    fi
+    if systemctl is-enabled --quiet "$service" && systemctl is-active --quiet "$service"; then
+      continue
+    fi
+    sudo systemctl enable --now "$service"
+    log "Enabled and started $service."
+  done
+}
+
 main() {
   mkdir -p "$TARGET_DIR"
 
@@ -133,6 +197,10 @@ main() {
     link_config "$name"
   done
   configure_thunar
+
+  log "Configuring system services (may prompt for sudo)..."
+  configure_printer_discovery
+  enable_system_services
 
   log "Done."
 }

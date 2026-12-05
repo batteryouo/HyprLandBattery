@@ -115,11 +115,18 @@ This setup targets Arch Linux. The following packages are expected:
 
 `papirus-icon-theme` is also expected (used for folder/app icons).
 
+Office and laptop essentials: `libreoffice-still`, `libreoffice-still-zh-tw`,
+`hunspell-en_us`, `ttf-carlito` and `ttf-caladea` (metric-compatible with Calibri and
+Cambria), `cups`, `system-config-printer`, `avahi`, `nss-mdns` (network printer
+discovery), `power-profiles-daemon`, and `xournalpp` (PDF annotation).
+
 The following do not come from `pacman` and are installed from the AUR:
 `sddm-astronaut-theme` (login screen), `eww` (quick-settings panel; builds from
 source), `catppuccin-cursors-mocha` (cursor theme),
 `catppuccin-gtk-theme-mocha` (GTK3/GTK4 theme), and
-`papirus-folders-catppuccin-git` (recolors Papirus's folder icons).
+`papirus-folders-catppuccin-git` (recolors Papirus's folder icons),
+`onlyoffice-bin` (office suite with better `.docx` fidelity), and `ttf-tw`
+(Taiwan Ministry of Education Kai/Song fonts, a substitute for DFKai-SB).
 
 ## Installation
 
@@ -132,6 +139,12 @@ sudo pacman -S --needed hyprland hyprpaper hyprlock hyprswitch uwsm sddm \
   wireplumber brightnessctl playerctl pavucontrol python python-gobject bluez-utils \
   networkmanager network-manager-applet polkit-kde-agent ttf-jetbrains-mono-nerd mousepad \
   loupe mpv evince papirus-icon-theme
+
+# 1b. Office and laptop essentials
+sudo pacman -S --needed libreoffice-still libreoffice-still-zh-tw hunspell-en_us \
+  ttf-carlito ttf-caladea cups system-config-printer avahi nss-mdns \
+  power-profiles-daemon xournalpp
+yay -S --needed onlyoffice-bin ttf-tw
 
 # 2. Dotfiles — symlinks hypr, waybar, swaync, fastfetch, rofi, eww, gtk-3.0
 #    and gtk-4.0 into ~/.config
@@ -158,8 +171,12 @@ sudo systemctl enable sddm
 symlinks `dotfiles/.config/{hypr,waybar,swaync,fastfetch,rofi,eww,gtk-3.0,gtk-4.0}`
 into `~/.config/`, backing up any existing directory first (as
 `<name>.backup-<timestamp>`). It also configures Thunar to open folders in new
-tabs when they are middle-clicked. Run `./install.sh --check` to check packages
-without changing configuration.
+tabs when they are middle-clicked. Finally it uses sudo to enable `avahi-daemon`,
+`cups` and `power-profiles-daemon`, add `mdns_minimal` to the `hosts` line of
+`/etc/nsswitch.conf`, and, when `systemd-resolved` is running, disable its mDNS
+responder (`/etc/systemd/resolved.conf.d/no-mdns.conf`) so it does not conflict
+with Avahi. Run `./install.sh --check` to check packages without changing
+configuration.
 
 `papirus-folders` (step 3b) is a one-time imperative command, not a config
 file, so it isn't run by `install.sh` — it recolors Papirus's folder icons on
