@@ -20,6 +20,7 @@
 (defpoll mic_muted :interval "2s" :initial "false" "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo true || echo false'")
 (defpoll speaker_muted :interval "2s" :initial "false" "sh -c 'wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo true || echo false'")
 (defpoll dnd_on :interval "3s" :initial "false" "sh -c 'swaync-client -D 2>/dev/null | grep -q true && echo true || echo false'")
+(defpoll power_saver :interval "3s" :initial "false" "~/.config/eww/scripts/power-profile.sh get")
 
 (deflisten media_json :initial "{\"title\":\"\",\"artist\":\"\",\"status\":\"Stopped\"}"
   "playerctl --follow metadata --format '{\"title\":\"{{title}}\",\"artist\":\"{{artist}}\",\"status\":\"{{status}}\"}' 2>/dev/null || echo '{\"title\":\"\",\"artist\":\"\",\"status\":\"Stopped\"}'")
@@ -63,7 +64,9 @@
     (toggle-btn :icon {mic_muted == "true" ? "󰍭" : "󰍬"} :active mic_muted
       :onclick "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")
     (toggle-btn :icon {speaker_muted == "true" ? "󰝟" : "󰕾"} :active speaker_muted
-      :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")))
+      :onclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+    (toggle-btn :icon {power_saver == "true" ? "󰌪" : "󰾅"} :active power_saver
+      :onclick "~/.config/eww/scripts/power-profile.sh toggle && eww update power_saver=${power_saver == "true" ? "false" : "true"}")))
 
 (defwidget notification-row []
   (box :class "qs-card" :orientation "v" :space-evenly false

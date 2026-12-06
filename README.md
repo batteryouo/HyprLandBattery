@@ -50,7 +50,8 @@ helpers/                      # Rust panel, Wi-Fi and launcher helpers (built by
   as the notification indicator: it tints when notifications are pending and
   dims under Do Not Disturb.
 - **Quick-settings panel** (EWW): volume and brightness sliders, a playerctl
-  media card, and Wi-Fi/Bluetooth/mic/speaker toggles. Notifications stay in
+  media card, Wi-Fi/Bluetooth/mic/speaker toggles, and a power-saver toggle
+  (switches `power-profiles-daemon` between power-saver and balanced). Notifications stay in
   swaync — the panel's DND and "Notifications Center" buttons drive
   `swaync-client` rather than reimplementing it.
 - **Calendar and Wi-Fi cards** (EWW): left-click the Waybar clock for a clock
