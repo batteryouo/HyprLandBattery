@@ -99,7 +99,7 @@
   :focusable false
   :geometry (geometry :x "0px" :y "0px" :width "100%" :height "100%" :anchor "top left")
   (overlay
-    (eventbox :timeout "5s" :onclick "python3 ~/.config/eww/scripts/panels.py close quicksettings"
+    (eventbox :timeout "5s" :onclick "~/.local/bin/hlb panel close quicksettings"
       (box :hexpand true :vexpand true))
     (box :class "qs-position" :halign "end" :valign "start"
       (quicksettings))))

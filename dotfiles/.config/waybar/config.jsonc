@@ -29,7 +29,7 @@
     "format-alt": "{:%a, %d %b %Y}",
     "format-alt-click": 3,
     "tooltip": false,
-    "on-click": "python3 ~/.config/eww/scripts/panels.py toggle calendar-panel"
+    "on-click": "~/.local/bin/hlb panel toggle calendar-panel"
   },
 
   "pulseaudio": {
@@ -49,7 +49,7 @@
     "format-disconnected": "󰖪  Offline",
     "tooltip-format-wifi": "{essid}\n{ipaddr}",
     "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
-    "on-click": "python3 ~/.config/eww/scripts/panels.py toggle wifi-panel",
+    "on-click": "~/.local/bin/hlb panel toggle wifi-panel",
     "on-click-right": "nm-connection-editor"
   },
 

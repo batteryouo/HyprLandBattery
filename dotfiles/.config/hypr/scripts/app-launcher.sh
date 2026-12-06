@@ -39,18 +39,7 @@ if [[ "${1:-}" == click ]]; then
     (( $(date +%s%3N) - opened_at >= 300 )) || exit 0
     cursor=$(hyprctl cursorpos -j) || exit 0
     layers=$(hyprctl layers -j) || exit 0
-    if python3 -c '
-import json, sys
-cursor = json.loads(sys.argv[2])
-surfaces = [layer for monitor in json.load(sys.stdin).values()
-  for level in monitor.get("levels", {}).values() for layer in level
-  if layer.get("namespace") == "rofi" and layer.get("pid") == int(sys.argv[1])]
-if not surfaces:
-  sys.exit(1)
-inside = any(layer["x"] <= cursor["x"] < layer["x"] + layer["w"]
-  and layer["y"] <= cursor["y"] < layer["y"] + layer["h"] for layer in surfaces)
-sys.exit(1 if inside else 0)
-' "$rofi_pid" "$cursor" <<< "$layers"; then
+    if "$HOME/.local/bin/hlb" rofi-click-outside "$rofi_pid" "$cursor" <<< "$layers"; then
         close_launcher
     fi
     exit 0

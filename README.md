@@ -33,6 +33,7 @@ dotfiles/.config/
 └── gtk-4.0/settings.ini      # GTK4 app theme
 
 dotfiles/sddm/                # SDDM login screen theme (installed manually)
+helpers/                      # Rust panel, Wi-Fi and launcher helpers (built by install.sh)
 ```
 
 ## Features
@@ -109,7 +110,7 @@ This setup targets Arch Linux. The following packages are expected:
 
 `hyprland`, `hyprpaper`, `hyprlock`, `hyprswitch`, `uwsm`, `sddm`, `waybar`,
 `swaync`, `fastfetch`, `rofi`, `kitty`, `thunar`, `grim`, `slurp`,
-`wl-clipboard`, `cliphist`, `wireplumber`, `brightnessctl`, `playerctl`, `pavucontrol`, `python`, `python-gobject`,
+`wl-clipboard`, `cliphist`, `wireplumber`, `brightnessctl`, `playerctl`, `pavucontrol`, `rust` (or `rustup`), `gtk4`,
 `bluez-utils`, `networkmanager`, `network-manager-applet`, `polkit-kde-agent`,
 `ttf-jetbrains-mono-nerd`, `mousepad`, `loupe`, `mpv`, and `evince`.
 
@@ -136,7 +137,7 @@ Full setup on a fresh Arch machine:
 # 1. Packages
 sudo pacman -S --needed hyprland hyprpaper hyprlock hyprswitch uwsm sddm \
   waybar swaync fastfetch rofi kitty thunar grim slurp wl-clipboard cliphist \
-  wireplumber brightnessctl playerctl pavucontrol python python-gobject bluez-utils \
+  wireplumber brightnessctl playerctl pavucontrol rust gtk4 bluez-utils \
   networkmanager network-manager-applet polkit-kde-agent ttf-jetbrains-mono-nerd mousepad \
   loupe mpv evince papirus-icon-theme
 
@@ -167,8 +168,9 @@ yay -S eww
 sudo systemctl enable sddm
 ```
 
-`install.sh` handles step 2: it checks for missing packages via `pacman` and
-symlinks `dotfiles/.config/{hypr,waybar,swaync,fastfetch,rofi,eww,gtk-3.0,gtk-4.0}`
+`install.sh` handles step 2: it checks for missing packages via `pacman`, builds
+the Rust helpers in `helpers/` and installs `hlb` and `hlb-wifi-prompt` into
+`~/.local/bin`, and symlinks `dotfiles/.config/{hypr,waybar,swaync,fastfetch,rofi,eww,gtk-3.0,gtk-4.0}`
 into `~/.config/`, backing up any existing directory first (as
 `<name>.backup-<timestamp>`). It also configures Thunar to open folders in new
 tabs when they are middle-clicked. Finally it uses sudo to enable `avahi-daemon`,
@@ -238,14 +240,15 @@ also installs a pacman hook that re-applies the theme after a
 - The EWW panel closes when clicking outside it. Its transparent full-screen
   click area consumes that outside click; click the underlying app again to
   interact with it.
-- Calendar, Wi-Fi and quick settings share `eww/scripts/panels.py`, which
+- Calendar, Wi-Fi and quick settings share `hlb panel` (`helpers/hlb`), which
   serializes open/close requests and allows one of these panels at a time.
   The new cards do not take keyboard focus. Wi-Fi status refreshes every ten
   seconds while its panel is open, using cached scan results; the Scan button
   requests a fresh scan. Secured networks use a focused GTK password dialog;
   passwords are passed to `nmcli` over standard input instead of a shell command.
   Connection failures appear in the dialog or card, and each action has a timeout.
-  Check the panel helpers with `python3 -B -m unittest discover -s tests`.
+  Check the helpers with `cargo test --manifest-path helpers/Cargo.toml`; after
+  changing them, re-run `./install.sh` so eww and waybar pick up the new binaries.
 - GTK/Qt theming covers classic GTK3 apps (Thunar, Mousepad, pavucontrol) and
   Qt apps (the polkit agent, via `QT_QPA_PLATFORMTHEME=gtk3`) fully. GTK4 apps
   built on libadwaita (e.g. Loupe) mostly ignore `gtk-theme-name` by design —

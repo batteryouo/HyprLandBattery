@@ -3,7 +3,8 @@
 # install.sh — Symlink this repo's dotfiles into ~/.config.
 #
 # Usage:
-#   ./install.sh            Symlink the config directories and enable system services
+#   ./install.sh            Build the panel helpers, symlink the config directories
+#                           and enable system services
 #   ./install.sh --check    Only check for missing packages, don't install
 #
 # Safe to re-run: existing (non-symlink) configs are backed up with a
@@ -14,6 +15,8 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE_DIR="$REPO_DIR/dotfiles/.config"
 TARGET_DIR="$HOME/.config"
+BIN_DIR="$HOME/.local/bin"
+HELPERS=(hlb hlb-wifi-prompt)
 
 # Top-level config directories/files this repo manages under ~/.config.
 CONFIGS=(hypr waybar swaync fastfetch rofi eww gtk-3.0 gtk-4.0)
@@ -40,8 +43,8 @@ REQUIRED_PACKAGES=(
   brightnessctl
   playerctl
   pavucontrol
-  python
-  python-gobject
+  rust
+  gtk4
   bluez-utils
   networkmanager
   network-manager-applet
@@ -133,6 +136,21 @@ link_config() {
   log "Linked '$dest' -> '$src'."
 }
 
+# Panel, Wi-Fi and launcher helpers called by eww, waybar and Hyprland scripts.
+install_helpers() {
+  if ! command -v cargo >/dev/null 2>&1; then
+    warn "cargo not found; skipping the panel helpers (install the 'rust' package)."
+    return
+  fi
+  log "Building panel helpers..."
+  cargo build --release --locked --quiet --manifest-path "$REPO_DIR/helpers/Cargo.toml"
+  local bin
+  for bin in "${HELPERS[@]}"; do
+    install -Dm755 "$REPO_DIR/helpers/target/release/$bin" "$BIN_DIR/$bin"
+  done
+  log "Installed ${HELPERS[*]} into $BIN_DIR."
+}
+
 configure_thunar() {
   if ! command -v xfconf-query >/dev/null 2>&1; then
     warn "xfconf-query not found; skipping Thunar preferences."
@@ -191,6 +209,8 @@ main() {
   if [ "${1:-}" = "--check" ]; then
     exit 0
   fi
+
+  install_helpers
 
   log "Linking config directories into $TARGET_DIR ..."
   for name in "${CONFIGS[@]}"; do

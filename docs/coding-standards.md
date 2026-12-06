@@ -16,6 +16,10 @@ the discussion that produced it was in Chinese.
   `if (condition) { ... } else { ... }`
 - No blank line after opening brace or before closing brace
 
+### Rust
+- Format with `cargo fmt`; `helpers/rustfmt.toml` sets 2-space indentation
+- Keep `cargo clippy --all-targets` free of warnings
+
 ### Python
 - Indent: 2 spaces (no tabs, overrides PEP8 default)
 - No blank lines between short related functions

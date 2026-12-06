@@ -1,0 +1,7 @@
+[workspace]
+resolver = "3"
+members = ["hlb", "hlb-wifi-prompt"]
+
+[profile.release]
+lto = true
+strip = true
