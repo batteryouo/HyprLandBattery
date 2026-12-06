@@ -48,11 +48,11 @@ hl.layer_rule({
     animation = "slide top",
 })
 
-hl.config({
-    layerrule = {
-        { rule = "blur",       namespace = "swaync-notification-window" },
-        { rule = "ignorezero", namespace = "swaync-notification-window" },
-        { rule = "blur",       namespace = "swaync-control-center" },
-        { rule = "ignorezero", namespace = "swaync-control-center" },
-    },
+-- Shell surfaces draw translucent "glass"; blur what is behind them. ignore_alpha keeps
+-- fully transparent areas (EWW's full-screen click catchers, shadows) unblurred.
+hl.layer_rule({
+    name  = "glass-shell-surfaces",
+    match = { namespace = "^(waybar|rofi|swaync-control-center|swaync-notification-window|hyprlandbattery-(quicksettings|calendar|wifi))$" },
+    blur  = true,
+    ignore_alpha = 0.1,
 })

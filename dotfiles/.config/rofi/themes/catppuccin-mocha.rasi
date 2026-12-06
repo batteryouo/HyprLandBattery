@@ -1,7 +1,8 @@
 * {
-  bg:          #1e1e2e;
-  bg-alt:      #313244;
-  bg-selected: #cba6f7;
+  bg:          rgba(24, 24, 37, 42%);
+  bg-alt:      rgba(255, 255, 255, 8%);
+  bg-selected: rgba(203, 166, 247, 80%);
+  edge:        rgba(255, 255, 255, 16%);
   fg:          #cdd6f4;
   fg-alt:      #a6adc8;
   fg-selected: #1e1e2e;
@@ -15,12 +16,14 @@
   spacing:          0;
 }
 
+/* Liquid glass over Hyprland's layer blur (hypr/config/rules.lua). */
 window {
   width:            40em;
   background-color: @bg;
-  border:           2px;
-  border-color:     @bg-alt;
-  border-radius:    12px;
+  background-image: linear-gradient(160, rgba(255, 255, 255, 13%), rgba(255, 255, 255, 2%));
+  border:           1px;
+  border-color:     @edge;
+  border-radius:    18px;
 }
 
 mainbox {

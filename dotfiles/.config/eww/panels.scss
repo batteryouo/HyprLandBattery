@@ -3,13 +3,11 @@
 }
 
 .desktop-card {
-  background: rgba(30, 30, 46, 0.97);
-  border: 1px solid rgba(137, 180, 250, 0.3);
+  @include glass-pane;
   border-radius: 18px;
   padding: 18px;
   color: $text;
   font-size: 12px;
-  box-shadow: 0 4px 8px rgba(17, 17, 27, 0.35);
 }
 
 .calendar-card {
@@ -31,12 +29,14 @@
 }
 
 .panel-close:hover, .panel-small-button:hover {
-  background: $surface;
+  background: $chip-hover;
   color: $text;
 }
 
 .calendar-clock {
-  background: linear-gradient(135deg, rgba(137, 180, 250, 0.14), rgba(203, 166, 247, 0.09));
+  background: linear-gradient(135deg, rgba(137, 180, 250, 0.18), rgba(203, 166, 247, 0.12));
+  border: 1px solid $chip-edge;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   border-radius: 12px;
   padding: 8px 6px;
 }
@@ -54,39 +54,39 @@
 .calendar-card .panel-close { padding: 2px 5px; font-size: 11px; }
 .calendar-card .panel-secondary { padding: 6px; font-size: 8px; }
 .calendar-date { color: $subtext; font-size: 8px; }
-.calendar-body { background: rgba(49, 50, 68, 0.35); border-radius: 8px; padding: 5px; }
+.calendar-body { background: rgba(255, 255, 255, 0.05); border: 1px solid $chip-edge; border-radius: 10px; padding: 5px; }
 .month-calendar { padding: 1px; font-size: 9px; }
 .month-calendar.header { color: $mauve; font-weight: bold; }
 .month-calendar.button { color: $blue; }
 .month-calendar.highlight { color: $subtext; }
-.month-calendar:selected { background: $blue; color: $base; border-radius: 6px; }
+.month-calendar:selected { background: $accent-glass; color: $base; border-radius: 6px; }
 .month-calendar:indeterminate { color: $overlay; }
 
 .panel-secondary {
-  background: $surface;
+  @include glass-chip;
   color: $text;
   border-radius: 10px;
   padding: 10px;
   font-size: 11px;
 }
 
-.panel-secondary:hover { background: rgba(137, 180, 250, 0.22); color: $blue; }
+.panel-secondary:hover { background: $chip-hover; color: $blue; }
 .panel-secondary:disabled, .panel-small-button:disabled { color: $overlay; }
 .panel-small-button { color: $blue; border-radius: 6px; padding: 5px 8px; font-size: 10px; }
-.wifi-summary { background: rgba(166, 227, 161, 0.08); border-radius: 12px; padding: 14px; }
+.wifi-summary { background: rgba(166, 227, 161, 0.10); border: 1px solid $chip-edge; border-radius: 14px; padding: 14px; }
 .wifi-summary-title { font-size: 13px; font-weight: bold; color: $green; }
-.wifi-switch { background: $surface; color: $subtext; border-radius: 9px; padding: 7px 11px; font-size: 11px; }
-.wifi-switch-on { background: $green; color: $base; font-weight: bold; }
+.wifi-switch { background: $chip; color: $subtext; border-radius: 9px; padding: 7px 11px; font-size: 11px; }
+.wifi-switch-on { background: rgba(166, 227, 161, 0.82); color: $base; font-weight: bold; }
 .wifi-switch:disabled { opacity: 0.5; }
 
 .wifi-row {
-  background: rgba(49, 50, 68, 0.45);
-  border: 1px solid transparent;
+  background: $chip;
+  border: 1px solid $chip-edge;
   border-radius: 10px;
   padding: 11px 12px;
 }
 
-.wifi-row:hover { background: $surface; border-color: rgba(137, 180, 250, 0.3); }
+.wifi-row:hover { background: $chip-hover; border-color: rgba(137, 180, 250, 0.35); }
 .wifi-row-connected { background: rgba(166, 227, 161, 0.06); border-color: rgba(166, 227, 161, 0.3); }
 .wifi-signal { font-size: 21px; color: $blue; }
 .wifi-row-connected .wifi-signal, .wifi-row-connected .wifi-row-action { color: $green; }

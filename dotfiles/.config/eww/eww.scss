@@ -13,15 +13,38 @@ $peach:   #fab387;
 $red:     #f38ba8;
 $mauve:   #cba6f7;
 
+// Liquid glass: translucent tint over Hyprland's layer blur (rules.lua), a white
+// specular top edge, and lighter "chips" for controls inside a pane.
+$glass-tint:      rgba(24, 24, 37, 0.42);
+$glass-sheen:     linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.01));
+$glass-edge:      rgba(255, 255, 255, 0.16);
+$glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+$chip:            rgba(255, 255, 255, 0.08);
+$chip-hover:      rgba(255, 255, 255, 0.16);
+$chip-edge:       rgba(255, 255, 255, 0.10);
+$accent-glass:    rgba(137, 180, 250, 0.78);
+
+@mixin glass-pane {
+  background-image: $glass-sheen;
+  background-color: $glass-tint;
+  border: 1px solid $glass-edge;
+  box-shadow: $glass-highlight, 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+@mixin glass-chip {
+  background-color: $chip;
+  border: 1px solid $chip-edge;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
 * {
   all: unset;
   font-family: "JetBrainsMono Nerd Font";
 }
 
 .qs-root {
-  background-color: rgba(30, 30, 46, 0.92);
-  border: 1px solid rgba(137, 180, 250, 0.18);
-  border-radius: 10px;
+  @include glass-pane;
+  border-radius: 18px;
   padding: 12px;
   color: $text;
 }
@@ -31,9 +54,9 @@ $mauve:   #cba6f7;
 }
 
 .qs-card {
-  background-color: $base;
-  border: 1px solid rgba(137, 180, 250, 0.18);
-  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid $chip-edge;
+  border-radius: 14px;
   padding: 10px;
   margin-bottom: 8px;
 }
@@ -79,13 +102,13 @@ $mauve:   #cba6f7;
 
 .qs-slider {
   trough {
-    background-color: $surface;
+    background-color: rgba(255, 255, 255, 0.12);
     border-radius: 6px;
     min-height: 10px;
     min-width: 200px;
 
     highlight {
-      background-color: $mauve;
+      background-image: linear-gradient(to right, rgba(203, 166, 247, 0.85), rgba(137, 180, 250, 0.85));
       border-radius: 6px;
       min-height: 10px;
     }
@@ -105,15 +128,15 @@ $mauve:   #cba6f7;
 }
 
 .qs-btn {
-  background-color: $surface;
+  @include glass-chip;
   border-radius: 8px;
   padding: 4px 10px;
   color: $text;
 }
 
 .qs-btn:hover {
-  background-color: $blue;
-  color: $base;
+  background-color: $chip-hover;
+  color: $text;
 }
 
 .qs-toggles {
@@ -121,20 +144,22 @@ $mauve:   #cba6f7;
 }
 
 .qs-toggle {
-  background-color: $surface;
-  border-radius: 8px;
+  @include glass-chip;
+  border-radius: 10px;
   padding: 6px 10px;
   color: $overlay;
   font-size: 16px;
 }
 
 .qs-toggle-active {
-  background-color: $blue;
+  background-color: $accent-glass;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   color: $base;
 }
 
 .qs-row-btn {
-  background-color: $surface;
+  @include glass-chip;
   border-radius: 8px;
   padding: 8px 12px;
   color: $text;
@@ -142,8 +167,8 @@ $mauve:   #cba6f7;
 }
 
 .qs-row-btn:hover {
-  background-color: $blue;
-  color: $base;
+  background-color: $chip-hover;
+  color: $text;
 }
 
 .qs-notif-btn {
@@ -155,7 +180,7 @@ $mauve:   #cba6f7;
 }
 
 .qs-power-btn {
-  background-color: $surface;
+  @include glass-chip;
   border-radius: 8px;
   padding: 8px 12px;
   color: $text;
@@ -163,8 +188,8 @@ $mauve:   #cba6f7;
 }
 
 .qs-power-btn:hover {
-  background-color: $blue;
-  color: $base;
+  background-color: $chip-hover;
+  color: $text;
 }
 
 .qs-power-shutdown {
@@ -172,7 +197,7 @@ $mauve:   #cba6f7;
 }
 
 .qs-power-shutdown:hover {
-  background-color: $red;
+  background-color: rgba(243, 139, 168, 0.75);
   color: $base;
 }
 

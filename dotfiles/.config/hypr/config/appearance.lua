@@ -24,16 +24,22 @@ hl.config({
 
         shadow = {
             enabled      = true,
-            range        = 4,
+            range        = 18,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            offset       = "0 6",
+            color        = 0x55000000,
         },
 
+        -- Glass surfaces (bar, panels, notifications, launcher) rely on this blur; see rules.lua.
         blur = {
-            enabled   = true,
-            size      = 6,
-            passes    = 3,
-            vibrancy  = 0.1696,
+            enabled    = true,
+            size       = 8,
+            passes     = 3,
+            vibrancy   = 0.3,
+            vibrancy_darkness = 0.2,
+            brightness = 0.95,
+            noise      = 0.015,
+            popups     = true,
             new_optimizations = true,
         },
     },

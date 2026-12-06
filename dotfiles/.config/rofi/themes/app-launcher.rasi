@@ -6,10 +6,9 @@ window {
   x-offset:         8px;
   y-offset:         36px;
   width:            26em;
-  background-color: rgba(30, 30, 46, 96%);
   border:           1px;
-  border-color:     @accent;
-  border-radius:    12px;
+  border-color:     @edge;
+  border-radius:    18px;
 }
 
 mainbox {
@@ -24,6 +23,7 @@ textbox-launcher-title {
   background-color: transparent;
   padding:          0 2px;
   margin:           0 0 10px 0;
+  expand:           false;
 }
 
 inputbar {
