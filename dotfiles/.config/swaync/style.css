@@ -1,15 +1,16 @@
 /* Import the stock swaync stylesheet, then override its color variables
-   below with Catppuccin Mocha so every widget inherits them. The glass edge and
-   highlight match the other panels, but backgrounds stay mostly opaque: Hyprland's
-   layer blur rule does not take effect on swaync's GTK4 surfaces, and sharp text
-   behind a translucent panel hurts legibility. */
+   below with Catppuccin Mocha so every widget inherits them. Backgrounds are
+   translucent "liquid glass". GTK4 requests compositor blur itself, from
+   backdrop-filter, and Hyprland honors that over its own layer rules: without
+   backdrop-filter the blur region is empty and nothing behind is blurred. The
+   blur radius comes from Hyprland's decoration.blur settings. */
 @import url("/etc/xdg/swaync/style.css");
 
 :root {
-  --cc-bg: rgba(24, 24, 37, 0.86);
+  --cc-bg: rgba(24, 24, 37, 0.42);
   --noti-border-color: rgba(255, 255, 255, 0.16);
   --noti-bg: 24, 24, 37;
-  --noti-bg-alpha: 0.88;
+  --noti-bg-alpha: 0.48;
   --noti-bg-darker: rgba(17, 17, 27, 0.5);
   --noti-bg-hover: rgba(255, 255, 255, 0.12);
   --noti-bg-focus: rgba(255, 255, 255, 0.10);
@@ -22,9 +23,9 @@
   --border-radius: 12px;
 }
 
-@define-color cc-bg rgba(24, 24, 37, 0.86);
+@define-color cc-bg rgba(24, 24, 37, 0.42);
 @define-color noti-border-color rgba(255, 255, 255, 0.16);
-@define-color noti-bg rgba(24, 24, 37, 0.88);
+@define-color noti-bg rgba(24, 24, 37, 0.48);
 @define-color noti-bg-opaque rgb(30, 30, 46);
 @define-color noti-bg-darker rgba(17, 17, 27, 0.5);
 @define-color noti-bg-hover rgba(255, 255, 255, 0.12);
@@ -41,10 +42,17 @@
 }
 
 .control-center {
+  backdrop-filter: blur(12px);
   background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 45%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 18px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* Popups stay mostly opaque: GTK only takes backdrop-filter from the popup window
+   or its full-height container, which would blur a 350px strip down the screen. */
+notificationwindow {
+  --noti-bg-alpha: 0.88;
 }
 
 .notification-row .notification-background .notification {

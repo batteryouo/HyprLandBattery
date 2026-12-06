@@ -50,9 +50,11 @@ hl.layer_rule({
 
 -- Shell surfaces draw translucent "glass"; blur what is behind them. ignore_alpha keeps
 -- fully transparent areas (EWW's full-screen click catchers, shadows) unblurred.
+-- swaync is GTK4, which requests blur itself (swaync/style.css backdrop-filter);
+-- Hyprland gives that precedence, so a rule here has no effect on it.
 hl.layer_rule({
     name  = "glass-shell-surfaces",
-    match = { namespace = "^(waybar|rofi|swaync-control-center|swaync-notification-window|hyprlandbattery-(quicksettings|calendar|wifi))$" },
+    match = { namespace = "^(waybar|rofi|hyprlandbattery-(quicksettings|calendar|wifi))$" },
     blur  = true,
     ignore_alpha = 0.1,
 })
