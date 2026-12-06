@@ -237,6 +237,11 @@ also installs a pacman hook that re-applies the theme after a
   `swaync-client -swb` purely for its `class` output — waybar applies that as a
   CSS class, so one chevron reports notification/DND state while its click
   opens the EWW panel instead of swaync's.
+- Clicking a Discord notification focuses Discord through
+  `swaync/scripts/focus-app.sh`, a swaync `run-on: action` script: Discord's own
+  activation request lacks a token, so Hyprland only marks its workspace urgent.
+  Add other apps that behave this way to the script's `app-name` regex in
+  `swaync/config.json`.
 - The EWW panel closes when clicking outside it. Its transparent full-screen
   click area consumes that outside click; click the underlying app again to
   interact with it.

@@ -41,5 +41,7 @@ hl.config({
     misc = {
         force_default_wallpaper = -1,
         disable_hyprland_logo   = false,
+        -- Follow activation requests (notification clicks, opened links) instead of only marking the workspace urgent.
+        focus_on_activate       = true,
     },
 })

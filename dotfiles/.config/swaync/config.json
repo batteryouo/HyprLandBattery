@@ -6,7 +6,7 @@
   "layer": "overlay",
   "control-center-layer": "top",
   "layer-shell": true,
-  "layer-shell-cover-screen": false,
+  "layer-shell-cover-screen": true,
   "cssPriority": "user",
   "control-center-margin-top": 10,
   "control-center-margin-bottom": 10,
@@ -33,6 +33,13 @@
   "hide-on-action": true,
   "text-empty": "No notifications",
   "script-fail-notify": true,
+  "scripts": {
+    "focus-discord": {
+      "app-name": "(?i)^discord$",
+      "run-on": "action",
+      "exec": "sh -c '~/.config/swaync/scripts/focus-app.sh'"
+    }
+  },
   "widgets": [
     "title",
     "dnd",
